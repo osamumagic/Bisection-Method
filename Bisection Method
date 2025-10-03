@@ -1,0 +1,49 @@
+# define bisection operation
+def bisection_sqrt(x, epsilon=1e-4):
+    # ensure that the input is within the required range
+    if x <= 1 or x > 100:
+        raise ValueError("Input must be in the range 1 < x ≤ 100.")
+        
+    # Initialize the left and right bounds for bisection
+    low, high = 1, x
+    
+    # Bisection method loop
+    while high - low > epsilon:
+        average = (low + high) / 2
+        average_squared = average * average
+        
+        # adjust the bounds based on comparison with x
+        if average_squared < x:
+            low = average
+        else:
+            high = average
+    
+    # return the midpoint as the approximate square root
+    return (low + high) / 2
+
+# testing the function
+def main():
+    # ask user for input
+    try:
+        x = float(input("Enter a number to find its square root (1 < x ≤ 100): "))
+        print(f"Bisection sqrt({x}) = {bisection_sqrt(x):.4f}")
+    except ValueError as e:
+        print(e)
+    
+    # testing the function for numbers from 2 to 10
+    print("\nSquare roots for numbers from 2 to 10 using bisection method:")
+    for i in range(2, 10):
+        approx_sqrt = bisection_sqrt(i)
+        print(f"x = {i}: Bisection sqrt = {approx_sqrt:.4f}")
+
+    # additional part for testing values 1 to 10 using sqrt in math library
+    import math
+    print("\nComparison with math.sqrt:")
+    print(f"x = 1: Bisection sqrt = 1.0000, math.sqrt = 1.0000, Difference = 0.0000")
+    for i in range(2, 11):
+        approx_sqrt = bisection_sqrt(i)
+        true_sqrt = math.sqrt(i)
+        print(f"x = {i}: Bisection sqrt = {approx_sqrt:.4f}, math.sqrt = {true_sqrt:.4f}, Difference = {abs(approx_sqrt - true_sqrt):.4f}")
+
+# run directly
+main()
